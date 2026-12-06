@@ -1,0 +1,5 @@
+# PatternCraft (com.patterncraft.app) — app-ads.txt
+# Replace the publisher ID below with your Yandex Advertising Network (YAN) publisher ID
+# from https://partner.yandex.ru/ -> Tools -> app-ads.txt
+# Example format:
+# yandex.com, <YOUR_YANDEX_PUBLISHER_ID>, DIRECT, 1084a0202b361722

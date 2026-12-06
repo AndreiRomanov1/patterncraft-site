@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PatternCraft — Exact 1:1 Sewing Patterns From Any Photo</title>
+  <meta name="description" content="Turn any garment photo into an exact, true-scale 1:1 sewing pattern tailored to your own measurements. Print on any home A4 printer, A0 plotter, or sewing projector. No subscriptions.">
+  <meta property="og:title" content="PatternCraft — Exact 1:1 Sewing Patterns From Any Photo">
+  <meta property="og:description" content="Real garment silhouette extraction, 13 tailored blocks, auto cup FBA & posture balance, home A4 PDF with 10×10 cm check & assembly map.">
+  <meta property="og:image" content="https://andreiromanov1.github.io/patterncraft-site/assets/feature_en.jpg">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #0A231B;
+      --emerald-900: #0E3026;
+      --emerald-800: #174638;
+      --emerald-700: #1F5C49;
+      --cream-100: #FAF7F2;
+      --cream-200: #F2EAE0;
+      --gold-300: #F4DB9C;
+      --gold-400: #DFB967;
+      --gold-500: #C3953E;
+      --ink-900: #18231F;
+      --ink-600: #555048;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-900);
+      background: var(--cream-100);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navigation */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(14, 48, 38, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(223, 185, 103, 0.22);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 76px; gap: 16px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none; color: #FFFFFF;
+    }
+    .brand img {
+      width: 44px; height: 44px; border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 0 1px rgba(223,185,103,0.5);
+    }
+    .brand-title { font-size: 22px; font-weight: 700; letter-spacing: 0.2px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      color: rgba(250, 247, 242, 0.86); text-decoration: none;
+      font-size: 15px; font-weight: 600; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-300); }
+    .lang-switch {
+      display: inline-flex; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(223,185,103,0.4); border-radius: 99px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: rgba(250,247,242,0.75);
+      font-family: inherit; font-weight: 700; font-size: 13px;
+      padding: 6px 13px; border-radius: 99px; cursor: pointer; transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+      color: var(--emerald-950);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: radial-gradient(circle at 78% 28%, rgba(35, 102, 82, 0.55) 0%, rgba(14, 48, 38, 1) 52%, rgba(9, 31, 24, 1) 100%);
+      color: #FFFFFF;
+      padding: 76px 0 88px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-radius: 99px;
+      background: rgba(223, 185, 103, 0.14);
+      border: 1px solid rgba(223, 185, 103, 0.45);
+      color: var(--gold-300); font-size: 12.5px; font-weight: 800;
+      letter-spacing: 1.8px; text-transform: uppercase; margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 5vw, 60px); line-height: 1.07; font-weight: 700;
+      letter-spacing: -0.6px; margin-bottom: 20px;
+    }
+    .hero p.lead {
+      font-size: 18px; color: rgba(250, 247, 242, 0.86);
+      max-width: 560px; margin-bottom: 30px;
+    }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 34px; }
+    .hero-pill {
+      padding: 8px 15px; border-radius: 99px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(223,185,103,0.34);
+      color: #FAF3E0; font-size: 13.5px; font-weight: 700;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 28px; border-radius: 14px; text-decoration: none;
+      background: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 55%, var(--gold-500) 100%);
+      color: var(--emerald-950); font-weight: 800; font-size: 16px;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.34);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 38px rgba(0,0,0,0.44); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 24px; border-radius: 14px; text-decoration: none;
+      border: 1.5px solid rgba(250,247,242,0.32); color: #FAF7F2;
+      font-weight: 700; font-size: 15px; transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--gold-300); background: rgba(255,255,255,0.06); }
+    .hero-visual {
+      display: flex; justify-content: center;
+    }
+    .hero-visual img {
+      width: 100%; max-width: 480px; border-radius: 26px;
+      box-shadow: 0 36px 80px rgba(0,0,0,0.48), 0 0 0 1.5px rgba(223,185,103,0.45);
+    }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-head { text-align: center; max-width: 720px; margin: 0 auto 54px; }
+    .section-tag {
+      display: inline-block; padding: 6px 16px; border-radius: 99px;
+      background: rgba(23, 70, 56, 0.09); border: 1px solid rgba(23, 70, 56, 0.2);
+      color: var(--emerald-800); font-size: 12px; font-weight: 800;
+      letter-spacing: 1.6px; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-head h2 {
+      font-size: clamp(30px, 4vw, 44px); line-height: 1.12; color: var(--emerald-900);
+      margin-bottom: 14px;
+    }
+    .section-head p { font-size: 17px; color: var(--ink-600); }
+
+    /* Feature cards */
+    .cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px;
+    }
+    .card {
+      background: #FFFFFF; border-radius: var(--radius); padding: 30px 26px;
+      border: 1px solid rgba(23, 70, 56, 0.10);
+      box-shadow: 0 12px 32px rgba(20, 44, 35, 0.06);
+    }
+    .card-num {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald-800), var(--emerald-900));
+      color: var(--gold-300); font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 18px;
+    }
+    .card h3 { font-size: 21px; color: var(--emerald-900); margin-bottom: 10px; }
+    .card p { font-size: 15px; color: var(--ink-600); }
+
+    /* Gallery */
+    .gallery-section { background: var(--cream-200); }
+    .gallery {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px;
+    }
+    .shot {
+      background: #FFFFFF; border-radius: 20px; padding: 10px;
+      box-shadow: 0 16px 38px rgba(15, 36, 28, 0.12);
+      border: 1px solid rgba(23, 70, 56, 0.10);
+    }
+    .shot img { width: 100%; display: block; border-radius: 14px; }
+
+    /* Garments strip */
+    .garments-wrap {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px;
+    }
+    .g-pill {
+      padding: 10px 20px; border-radius: 99px; background: #FFFFFF;
+      border: 1.5px solid rgba(23, 70, 56, 0.16);
+      color: var(--emerald-900); font-weight: 700; font-size: 15px;
+      box-shadow: 0 6px 16px rgba(14,48,38,0.05);
+    }
+
+    /* Privacy & Trust Band */
+    .trust-band {
+      background: var(--emerald-900); color: #FAF7F2;
+    }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px;
+    }
+    .trust-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(223,185,103,0.26);
+      border-radius: 20px; padding: 28px;
+    }
+    .trust-box h3 { color: var(--gold-300); font-size: 20px; margin-bottom: 10px; }
+    .trust-box p { color: rgba(250,247,242,0.84); font-size: 15px; }
+
+    /* Footer */
+    footer {
+      background: var(--emerald-950); color: rgba(250,247,242,0.78);
+      padding: 48px 0; border-top: 1px solid rgba(223,185,103,0.2);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; }
+    .footer-links a {
+      color: var(--gold-300); text-decoration: none; font-weight: 600; font-size: 14.5px;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+
+    [data-lang="ru"] .i18n-en { display: none; }
+    [data-lang="en"] .i18n-ru { display: none; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero p.lead { margin-left: auto; margin-right: auto; }
+      .hero-pills, .cta-row { justify-content: center; }
+      .nav-links a.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body data-lang="en">
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="PatternCraft Icon">
+        <span class="brand-title serif">PatternCraft</span>
+      </a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#features"><span class="i18n-en">Features</span><span class="i18n-ru">Возможности</span></a>
+        <a class="hide-sm" href="#screens"><span class="i18n-en">Screens</span><span class="i18n-ru">Скриншоты</span></a>
+        <a href="privacy.html"><span class="i18n-en">Privacy Policy</span><span class="i18n-ru">Конфиденциальность</span></a>
+        <a href="terms.html"><span class="i18n-en">Support</span><span class="i18n-ru">Поддержка</span></a>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">
+          <span>✦</span>
+          <span class="i18n-en">EXACT SEWING PATTERN ATELIER</span>
+          <span class="i18n-ru">ТОЧНЫЙ КОНСТРУКТОР ВЫКРОЕК</span>
+        </div>
+        <h1 class="serif">
+          <span class="i18n-en">Turn Any Garment Photo Into Exact 1:1 Patterns</span>
+          <span class="i18n-ru">Выкройка 1:1 по одному фото под ваши мерки</span>
+        </h1>
+        <p class="lead">
+          <span class="i18n-en">Extract real neckline, strap width, sleeve length, and garment silhouette directly from your photo — draft true two-line patterns to your own body measurements and print on any home A4 printer, A0 plotter, or sewing projector.</span>
+          <span class="i18n-ru">Снимаем реальный силуэт, глубину выреза, бретели и длину вещи прямо с фотографии — строим двухлинейные портновские лекала строго по вашим меркам для домашнего принтера А4, плоттера А0 и проектора.</span>
+        </p>
+        <div class="hero-pills">
+          <span class="hero-pill"><span class="i18n-en">13 Garment Types</span><span class="i18n-ru">13 видов одежды</span></span>
+          <span class="hero-pill"><span class="i18n-en">10×10 cm Scale Check</span><span class="i18n-ru">Контроль 10×10 см</span></span>
+          <span class="hero-pill"><span class="i18n-en">A4 • A0 • Projector PDF</span><span class="i18n-ru">A4 • A0 • Проектор PDF</span></span>
+          <span class="hero-pill"><span class="i18n-en">Zero Subscriptions</span><span class="i18n-ru">Без подписок</span></span>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.patterncraft.app" target="_blank" rel="noopener">
+            <span class="i18n-en">Get PatternCraft on Google Play</span>
+            <span class="i18n-ru">Скачать в Google Play</span>
+          </a>
+          <a class="btn-ghost" href="privacy.html">
+            <span class="i18n-en">Privacy Policy</span>
+            <span class="i18n-ru">Политика конфиденциальности</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img id="hero-img" src="assets/feature_en.jpg" alt="PatternCraft App Preview">
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag"><span class="i18n-en">PROFESSIONAL DRAFTING</span><span class="i18n-ru">ПРОФЕССИОНАЛЬНЫЙ РАСКРОЙ</span></div>
+        <h2 class="serif">
+          <span class="i18n-en">Real Tailoring Math — Not Generic Templates</span>
+          <span class="i18n-ru">Настоящие портновские расчёты, а не типовые шаблоны</span>
+        </h2>
+        <p>
+          <span class="i18n-en">Every pattern piece includes solid cutting lines, dashed stitching lines, bust darts, front/back notches, grainlines, and automatic 0.0 mm seam truing.</span>
+          <span class="i18n-ru">Каждая деталь содержит сплошную линию реза, пунктирную строчку, вытачки, надсечки переда и спинки, долевую нить и автоматическое сопряжение швов с точностью 0.0 мм.</span>
+        </p>
+      </div>
+
+      <div class="cards">
+        <div class="card">
+          <div class="card-num">01</div>
+          <h3 class="serif"><span class="i18n-en">Photo to Real Silhouette</span><span class="i18n-ru">Реальный силуэт с фото</span></h3>
+          <p><span class="i18n-en">Snap any street photo or pick from Gallery. Measures real neckline depth, straps, sleeves, and hem flare on-device — or copy your favorite garment flat beside an A4 sheet without unpicking seams.</span><span class="i18n-ru">Сфотографируйте вещь или выберите из Галереи: программа снимет реальный вырез, бретели, длину рукава и силуэт бока прямо на телефоне, либо скопирует любимую вещь со стола рядом с листом А4.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-num">02</div>
+          <h3 class="serif"><span class="i18n-en">Custom Fit &amp; Cup FBA</span><span class="i18n-ru">Точная посадка и чашка</span></h3>
+          <p><span class="i18n-en">Start with 7 quick measurements (5 min) or refine with +14 exact measures in cm or inches. Automatic cup FBA/SBA, posture balance, typo guard, and a 10 cm knit stretch &amp; recovery ruler.</span><span class="i18n-ru">7 базовых мерок за 5 минут или +14 продвинутых (см / дюймы) с защитой от опечаток. Авторасчёт чашки FBA/SBA, баланса осанки и линейка растяжимости трикотажа 10 см.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-num">03</div>
+          <h3 class="serif"><span class="i18n-en">Home A4 Printer &amp; Map</span><span class="i18n-ru">Принтер А4 и карта склейки</span></h3>
+          <p><span class="i18n-en">Multi-page A4 PDF with exact 10×10 cm (283.46 pt) check square on Page 1, visual sheet assembly map, alignment diamonds, blank-page skipping, plus A0 Plotter, SVG &amp; 4 pt Projector PDF.</span><span class="i18n-ru">Многостраничный PDF А4 с квадратом 10×10 см на 1-м листе, наглядной картой склейки, ромбами совмещения и пропуском пустых страниц, а также форматы А0, SVG и Проектор 4 pt.</span></p>
+        </div>
+        <div class="card">
+          <div class="card-num">04</div>
+          <h3 class="serif"><span class="i18n-en">Exact Fabric Yardage</span><span class="i18n-ru">Точный расход ткани</span></h3>
+          <p><span class="i18n-en">Know exact fabric length before going to the store. Supports 110 / 140 / 150 / 180 cm widths, selvedge margins (−4 cm), pre-wash cotton/linen/viscose shrinkage, and one-way nap (+25%).</span><span class="i18n-ru">Узнайте точный метраж до похода в магазин: ширина 110 / 140 / 150 / 180 см, учёт кромок (−4 см), запас на усадку хлопка/льна/вискозы и односторонний ворс (+25%).</span></p>
+        </div>
+      </div>
+
+      <div class="garments-wrap">
+        <span class="g-pill"><span class="i18n-en">Dress</span><span class="i18n-ru">Платье</span></span>
+        <span class="g-pill"><span class="i18n-en">Tank Top / Tee</span><span class="i18n-ru">Майка / Топ</span></span>
+        <span class="g-pill"><span class="i18n-en">Sweater / Cardigan</span><span class="i18n-ru">Кофта / Свитер</span></span>
+        <span class="g-pill"><span class="i18n-en">Shirt / Blouse</span><span class="i18n-ru">Рубашка / Блузка</span></span>
+        <span class="g-pill"><span class="i18n-en">Blazer / Jacket</span><span class="i18n-ru">Пиджак / Жакет</span></span>
+        <span class="g-pill"><span class="i18n-en">Vest</span><span class="i18n-ru">Жилет</span></span>
+        <span class="g-pill"><span class="i18n-en">Jeans / Trousers</span><span class="i18n-ru">Джинсы / Брюки</span></span>
+        <span class="g-pill"><span class="i18n-en">Shorts</span><span class="i18n-ru">Шорты</span></span>
+        <span class="g-pill"><span class="i18n-en">Skirt</span><span class="i18n-ru">Юбка</span></span>
+        <span class="g-pill"><span class="i18n-en">Coat</span><span class="i18n-ru">Пальто</span></span>
+        <span class="g-pill"><span class="i18n-en">Beanie Hat</span><span class="i18n-ru">Шапка</span></span>
+        <span class="g-pill"><span class="i18n-en">Scarf / Snood</span><span class="i18n-ru">Шарф / Снуд</span></span>
+        <span class="g-pill"><span class="i18n-en">Gloves</span><span class="i18n-ru">Перчатки</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="screens" class="gallery-section">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-tag"><span class="i18n-en">INSIDE THE APP</span><span class="i18n-ru">ВНУТРИ ПРИЛОЖЕНИЯ</span></div>
+        <h2 class="serif">
+          <span class="i18n-en">Designed for Clarity &amp; Comfort</span>
+          <span class="i18n-ru">Создано для спокойной и точной работы</span>
+        </h2>
+        <p>
+          <span class="i18n-en">Large high-contrast buttons, step-by-step interactive spotlight guide on first launch, 6 built-in languages (EN, RU, ES, DE, FR, PT), and zero cluttered bottom banners.</span>
+          <span class="i18n-ru">Крупные контрастные кнопки, пошаговые подсказки при первом запуске, 6 встроенных языков (EN, RU, ES, DE, FR, PT) и никаких мешающих баннеров поверх чертежа.</span>
+        </p>
+      </div>
+      <div class="gallery">
+        <div class="shot"><img class="lang-img" data-en="assets/slide_01_en.jpg" data-ru="assets/slide_01_ru.jpg" src="assets/slide_01_en.jpg" alt="Photo to Pattern"></div>
+        <div class="shot"><img class="lang-img" data-en="assets/slide_02_en.jpg" data-ru="assets/slide_02_ru.jpg" src="assets/slide_02_en.jpg" alt="13 Garment Studio"></div>
+        <div class="shot"><img class="lang-img" data-en="assets/slide_03_en.jpg" data-ru="assets/slide_03_ru.jpg" src="assets/slide_03_en.jpg" alt="Custom Measurements"></div>
+        <div class="shot"><img class="lang-img" data-en="assets/slide_04_en.jpg" data-ru="assets/slide_04_ru.jpg" src="assets/slide_04_en.jpg" alt="A4 Printer & Assembly Map"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust-band">
+    <div class="container">
+      <div class="trust-grid">
+        <div class="trust-box">
+          <h3 class="serif"><span class="i18n-en">Your Photos Stay Private</span><span class="i18n-ru">Ваши фото остаются у вас</span></h3>
+          <p><span class="i18n-en">All photo silhouette analysis, body measurements, and PDF drafting happen directly on your Android device. No account required and zero photo uploads to external servers.</span><span class="i18n-ru">Весь анализ фото, хранение мерок и построение PDF происходят прямо на вашем смартфоне. Без регистрации и без отправки ваших фотографий на сторонние серверы.</span></p>
+        </div>
+        <div class="trust-box">
+          <h3 class="serif"><span class="i18n-en">No Subscriptions</span><span class="i18n-ru">Без подписок</span></h3>
+          <p><span class="i18n-en">Start with welcome bonus credits included. The 10×10 cm scale check page is always free, and you can top up bonus credits anytime by watching an optional short video.</span><span class="i18n-ru">Стартовые бонусные баллы уже на счету. Проверка масштаба 10×10 см всегда бесплатна, а пополнять баллы можно в любой момент добровольным просмотром короткого ролика.</span></p>
+        </div>
+        <div class="trust-box">
+          <h3 class="serif"><span class="i18n-en">Direct Developer Support</span><span class="i18n-ru">Прямая поддержка</span></h3>
+          <p><span class="i18n-en">Have a question about pattern fit, A4 printing, or a garment request? Contact Soyka.dev directly at <a href="mailto:site5554244@gmail.com" style="color:#F4DB9C;">site5554244@gmail.com</a>.</span><span class="i18n-ru">Есть вопрос по посадке, печати на А4 или пожелание по новому фасону? Пишите напрямую разработчику Soyka.dev: <a href="mailto:site5554244@gmail.com" style="color:#F4DB9C;">site5554244@gmail.com</a>.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong class="serif" style="color:#FFF;font-size:18px;">PatternCraft</strong> · © 2026 Soyka.dev · <code>com.patterncraft.app</code>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html"><span class="i18n-en">Privacy Policy</span><span class="i18n-ru">Политика конфиденциальности</span></a>
+        <a href="terms.html"><span class="i18n-en">Terms &amp; Support</span><span class="i18n-ru">Условия и поддержка</span></a>
+        <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+      document.getElementById('hero-img').src = lang === 'ru' ? 'assets/feature_ru.jpg' : 'assets/feature_en.jpg';
+      document.querySelectorAll('.lang-img').forEach(function(img) {
+        img.src = img.getAttribute('data-' + lang);
+      });
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('ru')) {
+      setLang('ru');
+    }
+  </script>
+</body>
+</html>

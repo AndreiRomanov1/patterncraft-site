@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — PatternCraft: Exact Pattern Maker</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-950: #0A231B;
+      --emerald-900: #0E3026;
+      --emerald-800: #174638;
+      --cream-100: #FAF7F2;
+      --gold-300: #F4DB9C;
+      --gold-500: #C3953E;
+      --ink-900: #18231F;
+      --ink-600: #4C473F;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--cream-100); color: var(--ink-900); line-height: 1.72;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+    header {
+      background: var(--emerald-900); color: #FFF;
+      border-bottom: 1px solid rgba(223,185,103,0.24);
+    }
+    .nav {
+      max-width: 900px; margin: 0 auto; padding: 16px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #FFF; text-decoration: none; font-weight: 700; font-size: 20px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .lang-switch {
+      display: inline-flex; background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(223,185,103,0.4); border-radius: 99px; padding: 3px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: rgba(250,247,242,0.78);
+      font-family: inherit; font-weight: 700; font-size: 13px;
+      padding: 5px 12px; border-radius: 99px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold-300); color: var(--emerald-950); }
+    main {
+      max-width: 900px; margin: 40px auto 72px; padding: 42px 38px;
+      background: #FFFFFF; border-radius: 24px;
+      border: 1px solid rgba(23,70,56,0.10);
+      box-shadow: 0 14px 36px rgba(14,48,38,0.06);
+    }
+    h1 { font-size: 36px; color: var(--emerald-900); margin-bottom: 8px; }
+    .meta { font-size: 14px; color: var(--ink-600); margin-bottom: 28px; padding-bottom: 18px; border-bottom: 1px solid #EAE3D7; }
+    h2 { font-size: 22px; color: var(--emerald-800); margin: 28px 0 10px; }
+    p, li { color: var(--ink-600); font-size: 15.5px; margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 14px; }
+    a { color: var(--emerald-800); font-weight: 600; }
+    .highlight {
+      background: #F4F9F6; border-left: 4px solid var(--emerald-800);
+      padding: 16px 20px; border-radius: 10px; margin: 18px 0;
+    }
+    [data-lang="ru"] .i18n-en { display: none; }
+    [data-lang="en"] .i18n-ru { display: none; }
+    @media (max-width: 640px) { main { margin: 16px; padding: 26px 20px; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body data-lang="en">
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.png" alt="PatternCraft">
+        <span class="serif">PatternCraft</span>
+      </a>
+      <div style="display:flex;align-items:center;gap:16px;">
+        <a href="index.html" style="color:#F4DB9C;text-decoration:none;font-size:14px;">← <span class="i18n-en">Home</span><span class="i18n-ru">Главная</span></a>
+        <div class="lang-switch">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">RU</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="i18n-en">
+      <h1 class="serif">Privacy Policy</h1>
+      <div class="meta">
+        <strong>Application:</strong> PatternCraft: Exact Pattern Maker (<code>com.patterncraft.app</code>)<br>
+        <strong>Developer:</strong> Soyka.dev · <strong>Contact:</strong> <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a><br>
+        <strong>Effective Date:</strong> December 6, 2026
+      </div>
+
+      <div class="highlight">
+        <strong>Core Privacy Principle:</strong> PatternCraft does not require user registration and does not operate a backend server to store your photos, body measurements, or sewing patterns. All image contour extraction, pattern drafting, and PDF/SVG exports are executed locally on your device.
+      </div>
+
+      <h2>1. Information We Do Not Collect</h2>
+      <p>Soyka.dev does not collect, upload, sell, or store on external servers:</p>
+      <ul>
+        <li>Photos you capture with the camera or pick from your photo gallery;</li>
+        <li>Body measurements, measurement profiles, or garment preferences;</li>
+        <li>Generated sewing patterns (PDF A4, A0, Projector PDF, SVG files);</li>
+        <li>Your name, email address, phone number, or account credentials (the app has no user accounts).</li>
+      </ul>
+      <p>Your measurement profiles, preferences, and local bonus credit balance are stored solely in your device's private application storage (Android <code>SharedPreferences</code>) and exported pattern files are saved to your device's local Downloads folder at your request.</p>
+
+      <h2>2. Device Permissions Used</h2>
+      <ul>
+        <li><strong>Camera (<code>android.permission.CAMERA</code>):</strong> Optional permission used strictly on-device when you choose to photograph a garment or copy a flat garment beside an A4 calibration sheet.</li>
+        <li><strong>Internet &amp; Network State (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> Used strictly to load and deliver voluntary Rewarded Video advertisements via Yandex Mobile Ads SDK.</li>
+        <li><strong>Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>):</strong> Used by the third-party advertising SDK (Yandex Mobile Ads) to serve and measure voluntary rewarded video advertisements and prevent ad fraud.</li>
+      </ul>
+
+      <h2>3. Third-Party Advertising (Yandex Mobile Ads SDK)</h2>
+      <p>PatternCraft includes voluntary, user-initiated Rewarded Video ads (there are no forced bottom banners). Advertising is served by the <strong>Yandex Advertising Network / Yandex Mobile Ads SDK</strong> (and its certified RTB / mediation demand partners).</p>
+      <p>When an ad is requested or displayed, Yandex Mobile Ads SDK may automatically collect limited device and interaction data — such as Android Advertising ID (GAID), IP address (for coarse geolocation and fraud prevention), device model, OS version, app version, and ad impression/click events — in accordance with Yandex's Privacy Policy:</p>
+      <ul>
+        <li>Yandex Privacy Policy: <a href="https://yandex.com/legal/confidential/" target="_blank" rel="noopener">https://yandex.com/legal/confidential/</a></li>
+        <li>Yandex Mobile Ads SDK Data Practices: <a href="https://ads.yandex.com/helpcenter" target="_blank" rel="noopener">https://ads.yandex.com/helpcenter</a></li>
+      </ul>
+      <p>You can reset or opt out of personalized advertising at any time in your Android device settings: <em>Settings → Google → Ads → Delete advertising ID / Opt out of Ads Personalization</em>.</p>
+
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>Because PatternCraft does not store any personal data, photos, or profiles on developer servers, you have full control over all local data at any time. Clearing app data in Android Settings or uninstalling PatternCraft immediately and permanently deletes all locally saved profiles, measurements, and bonus history from your device. Exported PDF/SVG files in your Downloads folder remain under your direct control.</p>
+
+      <h2>5. Children's Privacy</h2>
+      <p>PatternCraft is designed for general and adult sewing enthusiasts and is not directed at children under 13 (or the applicable age of digital consent in your jurisdiction). We do not knowingly collect personal information from children.</p>
+
+      <h2>6. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. The latest version will always be published at this URL with the updated effective date.</p>
+
+      <h2>7. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or privacy practices in PatternCraft, please contact Soyka.dev at <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>.</p>
+    </div>
+
+    <div class="i18n-ru">
+      <h1 class="serif">Политика конфиденциальности</h1>
+      <div class="meta">
+        <strong>Приложение:</strong> PatternCraft: Выкройки 1:1 (<code>com.patterncraft.app</code>)<br>
+        <strong>Разработчик:</strong> Soyka.dev · <strong>Контакты:</strong> <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a><br>
+        <strong>Дата вступления в силу:</strong> 6 декабря 2026 г.
+      </div>
+
+      <div class="highlight">
+        <strong>Главный принцип:</strong> PatternCraft не требует регистрации и не передаёт ваши фотографии, мерки тела или готовые выкройки на сторонние серверы. Снятие контура с фото, расчёт лекал и создание PDF/SVG выполняются локально на вашем устройстве.
+      </div>
+
+      <h2>1. Данные, которые мы НЕ собираем</h2>
+      <p>Разработчик Soyka.dev не собирает, не отправляет в облако и не хранит на своих серверах:</p>
+      <ul>
+        <li>фотографии, сделанные камерой или выбранные из галереи;</li>
+        <li>мерки тела, профили посадки и выбранные параметры фасонов;</li>
+        <li>сгенерированные файлы выкроек (PDF A4, A0, Проектор, SVG);</li>
+        <li>ФИО, email, номер телефона или учётные данные (в приложении нет аккаунтов).</li>
+      </ul>
+      <p>Ваши профили мерок, настройки языка и локальный бонусный баланс хранятся исключительно в памяти вашего телефона (<code>SharedPreferences</code>), а экспортированные PDF сохраняются в вашу папку «Загрузки» по вашему запросу.</p>
+
+      <h2>2. Используемые разрешения Android</h2>
+      <ul>
+        <li><strong>Камера (<code>CAMERA</code>):</strong> опциональное разрешение, используется только локально на устройстве для съёмки одежды или копирования вещи на столе рядом с листом А4.</li>
+        <li><strong>Интернет (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>):</strong> используется исключительно для загрузки и показа добровольных видеороликов с вознаграждением через Yandex Mobile Ads SDK.</li>
+        <li><strong>Рекламный идентификатор (<code>AD_ID</code>):</strong> используется рекламным SDK (Yandex Mobile Ads) для показа добровольной рекламы и защиты от недействительного трафика.</li>
+      </ul>
+
+      <h2>3. Сторонняя реклама (Yandex Mobile Ads SDK)</h2>
+      <p>В PatternCraft нет принудительных баннеров поверх чертежа — используется только добровольный просмотр видео с вознаграждением (Rewarded Video) через <strong>Рекламную сеть Яндекса (Yandex Mobile Ads SDK)</strong> и её сертифицированных партнёров медиации.</p>
+      <p>При запросе и показе рекламы Yandex Mobile Ads SDK может автоматически обрабатывать технические данные устройства (рекламный идентификатор GAID, IP-адрес для определения региона и антифрода, модель устройства, версию ОС и факты показа/клика рекламы) в соответствии с Политикой конфиденциальности Яндекса:</p>
+      <ul>
+        <li>Политика конфиденциальности Яндекса: <a href="https://yandex.ru/legal/confidential/" target="_blank" rel="noopener">https://yandex.ru/legal/confidential/</a></li>
+      </ul>
+      <p>Вы можете в любой момент сбросить рекламный идентификатор или отключить персонализацию рекламы в настройках Android: <em>Настройки → Google → Реклама → Удалить рекламный идентификатор</em>.</p>
+
+      <h2>4. Хранение и удаление данных</h2>
+      <p>Поскольку приложение не создаёт учётных записей и не хранит ваши данные на серверах разработчика, очистка данных приложения в настройках Android или удаление PatternCraft мгновенно и полностью удаляет все локальные профили мерок, настройки и историю бонусов. Сохранённые вами PDF-файлы в папке «Загрузки» остаются под вашим полным контролем.</p>
+
+      <h2>5. Конфиденциальность детей</h2>
+      <p>Приложение предназначено для взрослой и общей аудитории любителей шитья (13+) и не ориентировано на детей младше 13 лет. Мы сознательно не собираем персональные данные детей.</p>
+
+      <h2>6. Контакты</h2>
+      <p>По любым вопросам, связанным с конфиденциальностью и работой PatternCraft, пишите на <a href="mailto:site5554244@gmail.com">site5554244@gmail.com</a>.</p>
+    </div>
+  </main>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.lang = lang;
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+    }
+    if ((navigator.language || '').toLowerCase().startsWith('ru')) { setLang('ru'); }
+  </script>
+</body>
+</html>
